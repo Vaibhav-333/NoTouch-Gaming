@@ -1,0 +1,84 @@
+# Face Controller — default configuration
+# ----------------------------------------
+# Copy this file to ~/.face_controller/user.yaml and edit to customise.
+# Values here act as read-only defaults; user.yaml is merged on top.
+
+camera:
+  index: 0              # Webcam index (0 = default camera)
+  width: 1280
+  height: 720
+  flip_horizontal: true # Mirror feed (feels natural for selfie use)
+  smoothing_alpha: 0.4  # EMA factor: 1.0 = no smoothing, 0.2 = very smooth
+
+mediapipe:
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.5
+  refine_landmarks: true
+
+ui:
+  show_avatar: true
+  show_landmarks: false
+  enable_voice: true
+  theme: dark           # dark | light
+  onboarding_complete: false
+  window_width: 1280
+  window_height: 800
+
+logging:
+  level: INFO           # DEBUG | INFO | WARNING | ERROR
+
+# ── Gesture Plugins ────────────────────────────────────────────────────────
+# Each key must match the gesture's `name` field in its plugin class.
+# Thresholds mirror the original working values so behaviour is unchanged.
+gestures:
+
+  eyebrow_raise:
+    enabled: true
+    threshold: 35.0       # Pixel distance between eye and eyebrow landmarks
+    cooldown_seconds: 0.5 # Min time between consecutive triggers
+    action_key: up        # Maps to Temple Run: JUMP
+
+  double_blink:
+    enabled: true
+    threshold: 6.0        # Blink ratio threshold (both eyes must exceed this)
+    cooldown_seconds: 0.8
+    action_key: down      # Maps to Temple Run: SLIDE
+
+  head_turn_left:
+    enabled: true
+    threshold: 0.04       # Normalised nose delta (fraction of frame width)
+    cooldown_seconds: 0.3
+    action_key: left      # Maps to Temple Run: MOVE LEFT
+    extra:
+      history_len: 5      # Number of frames in rolling nose history
+
+  head_turn_right:
+    enabled: true
+    threshold: 0.04
+    cooldown_seconds: 0.3
+    action_key: right     # Maps to Temple Run: MOVE RIGHT
+    extra:
+      history_len: 5
+
+  # ── Additional / optional gestures ──────────────────────────────────────
+  mouth_open:
+    enabled: false        # Disabled by default; enable for a 5th action
+    threshold: 20.0       # Lip distance in pixels
+    cooldown_seconds: 1.0
+    action_key: space     # E.g. boost / special move
+
+  head_nod_up:
+    enabled: false        # Nod up (chin tilt) → custom action
+    threshold: 0.03
+    cooldown_seconds: 0.5
+    action_key: shift
+    extra:
+      history_len: 5
+
+  head_nod_down:
+    enabled: false
+    threshold: 0.03
+    cooldown_seconds: 0.5
+    action_key: ctrl
+    extra:
+      history_len: 5
